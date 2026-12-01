@@ -1,15 +1,28 @@
-
 import { useState } from "react";
 import "./App.css";
 import NavBar from "./components/NavBar.jsx";
+import StatCard from "./components/StatCard.jsx";
+import SleepStudyForm from "./components/SleepStudyForm.jsx";
+import EntryList from "./components/EntryList.jsx";
+import BreakQuiz from "./components/BreakQuiz.jsx";
+import WeeklyChart from "./components/WeeklyChart.jsx";
 
 function App() {
-  // Keep track of the current page
+  // Keeps track of the current page
   const [activeView, setActiveView] = useState("dashboard");
 
-  // Store all sleep and study entries
+  // Stores all sleep and study entries
   const [entries, setEntries] = useState([]);
 
+  // Adds a new entry to the list
+  function addEntry(newEntry) {
+    setEntries([newEntry, ...entries]);
+  }
+  // Removes the entry with the matching id
+  function deleteEntry(id) {
+    setEntries(entries.filter((entry) => entry.id !== id));
+  }
+  // Returns the application
   return (
     <div className="app">
 
@@ -25,7 +38,8 @@ function App() {
         {activeView === "dashboard" && (
           <Dashboard
             entries={entries}
-            setEntries={setEntries}
+            onAddEntry={addEntry}
+            onDeleteEntry={deleteEntry}
           />
         )}
 
@@ -35,7 +49,7 @@ function App() {
 
       </main>
 
-      {/* Footer */}
+      {/* Footer with creator and project information */}
       <footer className="footer">
         <p>REM | Created by Makayla Hardware</p>
 
@@ -52,50 +66,132 @@ function App() {
 }
 
 // Main dashboard
-function Dashboard({ entries, setEntries }) {
+function Dashboard(props) {
+  // Read the entries from props
+  const entries = props.entries;
+
+  // Calculate the average hours of sleep
+  let averageSleep = 0;
+
+  if (entries.length > 0) {
+    const totalSleep = entries.reduce(
+      (total, entry) => total + entry.sleep,
+      0
+    );
+    // Calculate the average sleep and rounds it to one decimal place
+    averageSleep = (totalSleep / entries.length).toFixed(1);
+  }
+
+  // Calculates the total hours studied
+  const totalStudy = entries.reduce(
+    (total, entry) => total + entry.study,
+    0
+  );
+
+  // Determines whether a balance message needs to be displayed
+  let balanceMessage = "Start tracking!";
+
+  if (entries.length > 0) {
+    if (Number(averageSleep) >= 7) {
+      balanceMessage = "Looking balanced!";
+    } else {
+      balanceMessage = "Get more sleep!";
+    }
+  }
+
+  // Returns the dashboard
   return (
-    <section>
-      <h2>Welcome to your dashboard!</h2>
+    <section className="dashboard">
 
-      <p>Track your sleep and study habits here.</p>
+      {/* Dashboard heading */}
+      <div className="dashboard-heading">
+        <h2>Dashboard</h2>
+        <p>Track your sleep and study habits here.</p>
+      </div>
+      {/* Statistics cards */}
+      <div className="stats-grid">
 
-      {/* Statistics */}
-      <div className="box">
-        <h2>Statistics</h2>
+        <StatCard
+          icon="🌙"
+          title="Avg Sleep"
+          value={`${averageSleep} hrs/night`}
+        />
+
+        <StatCard
+          icon="📖"
+          title="Total Study"
+          value={`${totalStudy} hrs`}
+        />
+
+        <StatCard
+          icon="⚖️"
+          title="Balance"
+          value={balanceMessage}
+        />
+
       </div>
 
-      {/* Sleep and study form */}
-      <div className="box">
-        <h2>Log Your Day</h2>
-      </div>
+      {/* Sleep and study form and recent entries */}
+      <div className="dashboard-grid">
 
-      {/* Recent entries */}
-      <div className="box">
-        <h2>Recent Entries</h2>
-        <p>
-          {entries.length === 0
-            ? "No entries yet, log your first one!"
-            : `You have ${entries.length} entries.`}
-        </p>
-      </div>
+        <SleepStudyForm
+          onAddEntry={props.onAddEntry}
+        />
 
-      {/* Break quiz */}
-      <div className="box">
-        <h2>Take a Study Break</h2>
+        <EntryList
+          entries={entries}
+          onDeleteEntry={props.onDeleteEntry}
+        />
+
       </div>
+      {/* Break quiz section */}
+      <BreakQuiz />
+
     </section>
   );
 }
 
 // Weekly summary page
-function WeeklySummary({ entries }) {
+function WeeklySummary(props) {
+  // Read the entries from props
+  const entries = props.entries;
+
+  // Calculate total sleep hours
+const totalSleep = entries.reduce(function (total, entry) {
+  return total + Number(entry.sleep);
+}, 0);
+const totalStudy = entries.reduce(function (total, entry) {
+  return total + Number(entry.study);
+}, 0);
+
+  // Returns the weekly summary
   return (
-    <section className="box">
-      <h2>Your Weekly Summary</h2>
-      <p>View your sleep and study statistics.</p>
+  
+    <section className="weekly-summary">
+      <h2>Weekly Summary</h2>
+      <p>View your sleep and study statistics for the past week.</p>
+
+      {/* Statistics cards */}
+      <div className="stats-grid">
+
+        <StatCard
+          icon="🌙"
+          title="Total Sleep"
+          value={`${totalSleep} hrs`}
+        />
+
+        <StatCard
+          icon="📖"
+          title="Total Study"
+          value={`${totalStudy} hrs`}
+        />
+
+      </div>
+      <WeeklyChart entries={entries} />
       <p>Total entries: {entries.length}</p>
     </section>
   );
 }
 
+// Make App available to main.jsx
 export default App;
