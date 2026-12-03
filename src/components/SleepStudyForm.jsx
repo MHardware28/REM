@@ -4,8 +4,8 @@ import { useState } from "react";
 function SleepStudyForm(props) {
   // store the form information
   const [date, setDate] = useState(
-    new Date().toISOString().split("T")[0]
-  );
+  new Date().toLocaleDateString("en-CA")
+);
   const [sleep, setSleep] = useState("");
   const [study, setStudy] = useState("");
   const [subject, setSubject] = useState("");
@@ -21,9 +21,9 @@ function SleepStudyForm(props) {
     let newErrors = {};
 
     // checks the date
-    if (!date) {
-      newErrors.date = "Please select a date.";
-    }
+    //if (!date) {
+     // newErrors.date = "Please select a date.";
+    //}
 
     // check sleep hours to see if its valid and to see if a value is even there
     if (sleep === "") {
@@ -39,7 +39,7 @@ function SleepStudyForm(props) {
       newErrors.study = "Study hours cannot be negative.";
     }
 
-    // checks subject
+    // checks to see if subject is provided
     if (!subject.trim()) {
       newErrors.subject = "Please enter a subject.";
     }

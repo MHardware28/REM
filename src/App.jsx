@@ -49,7 +49,7 @@ function App() {
 
       </main>
 
-      {/* Footer with creator and project information */}
+      {/* Footer with my name and project information */}
       <footer className="footer">
         <p>REM | Created by Makayla Hardware</p>
 
@@ -78,7 +78,7 @@ function Dashboard(props) {
       (total, entry) => total + entry.sleep,
       0
     );
-    // Calculate the average sleep and rounds it to one decimal place
+    // Calculates the average sleep and rounds it to one decimal place
     averageSleep = (totalSleep / entries.length).toFixed(1);
   }
 
@@ -99,7 +99,7 @@ function Dashboard(props) {
     }
   }
 
-  // Returns the dashboard
+  // Returns the dashboard with all the components associated with it
   return (
     <section className="dashboard">
 
@@ -156,15 +156,16 @@ function WeeklySummary(props) {
   // Read the entries from props
   const entries = props.entries;
 
-  // Calculate total sleep hours
+  // Calculates total sleep hours
 const totalSleep = entries.reduce(function (total, entry) {
   return total + Number(entry.sleep);
 }, 0);
+// Calculates total study hours
 const totalStudy = entries.reduce(function (total, entry) {
   return total + Number(entry.study);
 }, 0);
 
-  // Returns the weekly summary
+  // Returns the weekly summary with all the components associated with it
   return (
   
     <section className="weekly-summary">
