@@ -20,10 +20,16 @@ function SleepStudyForm(props) {
     // starts with no errors
     let newErrors = {};
 
-    // checks the date
-    //if (!date) {
-     // newErrors.date = "Please select a date.";
-    //}
+    //gets todays date again to compare it to the date inputted by the user
+    const today = new Date().toLocaleDateString("en-CA");
+
+    if (!date) {
+      newErrors.date = "Please select a date.";
+    } else if (date > today) {
+      newErrors.date = "Date cannot be in the future.";
+    } else if (props.entries.some((entry) => entry.date === date)) {
+      newErrors.date = "You have already logged an entry for this date.";
+    }
 
     // check sleep hours to see if its valid and to see if a value is even there
     if (sleep === "") {

@@ -135,6 +135,7 @@ function Dashboard(props) {
       <div className="dashboard-grid">
 
         <SleepStudyForm
+          entries={entries}
           onAddEntry={props.onAddEntry}
         />
 
