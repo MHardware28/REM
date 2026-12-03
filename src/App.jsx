@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import "./App.css";
 import NavBar from "./components/NavBar.jsx";
 import StatCard from "./components/StatCard.jsx";
@@ -11,8 +11,21 @@ function App() {
   // Keeps track of the current page
   const [activeView, setActiveView] = useState("dashboard");
 
-  // Stores all sleep and study entries
-  const [entries, setEntries] = useState([]);
+  // Stores all sleep and study entries (loaded from local storage on startup)
+  const [entries, setEntries] = useState(() => {
+    try {
+      const saved = localStorage.getItem("entries");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Saves entries to local storage whenever they change
+  useEffect(() => {
+    localStorage.setItem("entries", JSON.stringify(entries));
+  }, [entries]);
+  
 
   // Adds a new entry to the list
   function addEntry(newEntry) {
