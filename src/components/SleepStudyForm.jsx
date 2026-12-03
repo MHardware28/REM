@@ -23,6 +23,7 @@ function SleepStudyForm(props) {
     //gets todays date again to compare it to the date inputted by the user
     const today = new Date().toLocaleDateString("en-CA");
 
+    // checks to see if the date is valid and if it is in the future or if there is already an entry for that date
     if (!date) {
       newErrors.date = "Please select a date.";
     } else if (date > today) {
@@ -41,8 +42,8 @@ function SleepStudyForm(props) {
     // checks study hours to see if its valid and to see if a value is even there
     if (study === "") {
       newErrors.study = "Please enter your study hours.";
-    } else if (Number(study) < 0) {
-      newErrors.study = "Study hours cannot be negative.";
+    } else if (Number(study) < 0 || Number(study) > 24) {
+      newErrors.study = "Study hours must be between 0 and 24.";
     }
 
     // checks to see if subject is provided
